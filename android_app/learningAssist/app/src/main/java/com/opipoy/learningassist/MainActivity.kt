@@ -1,29 +1,21 @@
 package com.opipoy.learningassist
 
-import android.graphics.drawable.Icon
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent // <- Import this!
-import androidx.annotation.RequiresApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -32,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.opipoy.learningassist.ui.theme.DarkColorScheme
@@ -85,12 +76,15 @@ fun LessonsContainer(lessons: List<LessonData>, modifier: Modifier = Modifier) {
         }
 
 }
+
 @Composable
-fun DismissBackground(targetValue: SwipeToDismissBoxValue, prog: Float) {
-    val color = when (prog) {
+fun DismissBackground(progress: Float) {
+    var dismissBg = DarkColorScheme.secondary
+    dismissBg = dismissBg.copy(blue = dismissBg.blue + 200)
+    val color = when (progress) {
         // Red background for deletion
         1.0f -> Color.Transparent
-        else -> Color.Red
+        else -> dismissBg
     }
     var componentSize by remember { mutableStateOf(IntSize.Zero) }
     Column(modifier= Modifier.fillMaxSize()
@@ -102,7 +96,7 @@ fun DismissBackground(targetValue: SwipeToDismissBoxValue, prog: Float) {
 
         Card(
             modifier = Modifier
-                .width(prog.dp * (height/3))
+                .width(progress.dp * (height/3))
                 .fillMaxHeight()
                 .padding(top=10.dp, bottom=10.dp),
             colors = CardDefaults.cardColors(containerColor = color)
@@ -133,29 +127,29 @@ fun Lesson(title: String, scheduleTime: LocalDateTime, duration: Int) {
     SwipeToDismissBox(
         state = dismissState,
         backgroundContent = {
-            DismissBackground(dismissState.targetValue, dismissState.progress.absoluteValue)
+            DismissBackground(dismissState.progress.absoluteValue)
         },
         enableDismissFromStartToEnd = true,
-        enableDismissFromEndToStart = true,
-        content = {
-    Card(
-        colors= CardDefaults.cardColors(containerColor = DarkColorScheme.primary),
-        modifier = Modifier
-            .padding(top = 10.dp, bottom = 10.dp)
+        enableDismissFromEndToStart = true
     ) {
-                Text(
-                    text =  "$title : " +
-                            "${scheduleTime.toLocalDate()} at ${scheduleTime.toLocalTime().format(
-                                DateTimeFormatter.ofPattern("HH:mm"))} " +
-                            "for: ${duration} mins",
-                    modifier = Modifier.padding(10.dp)
-                )
-            }
+
+        Card(
+            colors= CardDefaults.cardColors(containerColor = DarkColorScheme.primary),
+            modifier = Modifier
+                .padding(top = 10.dp, bottom = 10.dp)
+        ) {
+            Text(
+                text =  "$title : " +
+                        "${scheduleTime.toLocalDate()} at ${scheduleTime.toLocalTime().format(
+                            DateTimeFormatter.ofPattern("HH:mm"))} " +
+                        "for: ${duration} mins",
+                modifier = Modifier.padding(10.dp)
+            )
+        }
+
 
     }
-    )
-
-}
+    }
 
 @Composable
 fun Lesson(data: LessonData) {
