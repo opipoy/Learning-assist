@@ -61,7 +61,8 @@ fun iGreeting(name: String, modifier: Modifier = Modifier) {
         Card(
             colors = CardDefaults.cardColors(containerColor = DarkColorScheme.primary),
             modifier = Modifier
-                .padding(start = 20.dp, end = 20.dp, bottom = 10.dp),
+                .padding(start = 20.dp, end = 20.dp, bottom = 10.dp)
+            ,
         ) {
             Column() {
                 Row() {
@@ -95,6 +96,6 @@ fun iGreeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun iGreetingPreview() {
     LearningAssistTheme {
-        MyApp()
+        iMyApp()
     }
 }

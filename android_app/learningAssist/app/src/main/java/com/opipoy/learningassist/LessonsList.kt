@@ -39,6 +39,7 @@ class LessonData(
     val date: LocalDateTime
 )
 
+val cardOffset = 5.dp
 
 @Composable
 fun LessonsContainer(lessons: List<LessonData>, modifier: Modifier = Modifier) {
@@ -70,7 +71,7 @@ fun DismissBackground(bgColor:Color, iconSize: Int, progress: Float) {
             modifier = Modifier
                 .width(progress.dp * (height/3))
                 .fillMaxHeight()
-                .padding(top=10.dp, bottom=10.dp),
+                .padding(top=cardOffset, bottom=cardOffset),
             colors = CardDefaults.cardColors(containerColor = color)
         ) {
             Box(
@@ -115,9 +116,9 @@ fun Lesson(title: String, scheduleTime: LocalDateTime, duration: Int) {
     ) {
 
         Card(
-            colors= CardDefaults.cardColors(containerColor = DarkColorScheme.primary),
+            colors= CardDefaults.cardColors(containerColor = DarkColorScheme.secondaryContainer),
             modifier = Modifier
-                .padding(top = 10.dp, bottom = 10.dp)
+                .padding(top = cardOffset, bottom = cardOffset)
         ) {
             Text(
                 text =  "$title : " +
