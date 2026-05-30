@@ -57,7 +57,14 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.navigation.runtime.ktx)
-    implementation("androidx.navigation:navigation-compose:2.9.6")
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+    implementation("androidx.navigation:navigation-compose:2.9.8")
+    implementation("androidx.datastore:datastore-preferences:1.2.1")
+    implementation("androidx.datastore:datastore:1.2.1")
+    implementation("com.russhwolf:multiplatform-settings:1.3.0")
+    implementation("com.russhwolf:multiplatform-settings-datastore:1.3.0")
+    implementation("com.russhwolf:multiplatform-settings-coroutines:1.3.0")
     testImplementation(libs.junit)
     implementation(libs.material)
     androidTestImplementation(libs.androidx.junit)
@@ -66,4 +73,5 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
 }

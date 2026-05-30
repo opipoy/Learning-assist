@@ -1,4 +1,4 @@
-package com.opipoy.learningassist
+package com.opipoy.learningassist.ui.screens
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
