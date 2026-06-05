@@ -1,7 +1,7 @@
 package com.opipoy.learningassist.logic.settings
 import android.content.Context
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
+import android.util.Log
+import java.security.MessageDigest
 import androidx.datastore.preferences.preferencesDataStore
 import com.russhwolf.settings.coroutines.FlowSettings
 import com.russhwolf.settings.datastore.DataStoreSettings
@@ -23,7 +23,7 @@ class SettingsManager(context: Context) {
     }
 
     fun putInt(key: String, value: Int) {
-        scope.launch { settings.putInt(key, value) }
+        scope.launch { settings.putInt(key, value)}
     }
 
     fun putBoolean(key: String, value: Boolean) {
@@ -34,6 +34,10 @@ class SettingsManager(context: Context) {
     fun getStringFlow(key: String, default: String): Flow<String> = settings.getStringFlow(key, default)
     fun getIntFlow(key: String, default: Int): Flow<Int> = settings.getIntFlow(key, default)
     fun getBooleanFlow(key: String, default: Boolean): Flow<Boolean> = settings.getBooleanFlow(key, default)
+
+    suspend fun getString(key: String, default: String): String = settings.getString(key, default)
+    suspend fun getInt(key: String, default: Int): Int = settings.getInt(key, default)
+    suspend fun getBoolean(key: String, default: Boolean): Boolean = settings.getBoolean(key, default)
 }
 
 abstract class Setting<T> (val name: String,val default: T, val manager: SettingsManager) {
@@ -47,5 +51,23 @@ class BoolSetting(name: String,default: Boolean, manager: SettingsManager): Sett
 
     override fun getFlow(): Flow<Boolean> {
         return manager.getBooleanFlow(name, default)
+    }
+}
+class StrSetting(name: String,default: String, manager: SettingsManager): Setting<String>(name, default, manager) {
+    override fun set(value: String) {
+        manager.putString(name, value)
+    }
+
+    override fun getFlow(): Flow<String> {
+        return manager.getStringFlow(name, default)
+    }
+}
+class PassSetting(name: String,default: String, manager: SettingsManager): Setting<String>(name, default, manager){
+    override fun set(value: String) {
+        val hash = MessageDigest.getInstance("SHA-256").digest(value.toByteArray()).joinToString("") { "%02x".format(it) }
+        manager.putString(name, hash)
+    }
+    override fun getFlow(): Flow<String> {
+        return manager.getStringFlow("", default)
     }
 }

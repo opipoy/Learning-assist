@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material3.*
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,7 +64,7 @@ fun DismissBackground(bgColor:Color, iconSize: Int, progress: Float) {
 
         Card(
             modifier = Modifier
-                .width(progress.dp * (height/3))
+                .width(progress.dp * (height/2.5f) - 20.dp)
                 .fillMaxHeight()
                 .padding(top=cardOffset, bottom=cardOffset),
             colors = CardDefaults.cardColors(containerColor = color)
@@ -98,7 +99,7 @@ fun Lesson(title: String, scheduleTime: LocalDateTime, duration: Int) {
         confirmValueChange = {
             false
         },
-        positionalThreshold = { 0.1f * it },
+        positionalThreshold = { totalWidth -> totalWidth * 0.2f },
     )
     SwipeToDismissBox(
         state = dismissState,

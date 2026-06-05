@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -46,6 +48,7 @@ enum class Destination (
     val contentDescription: String
 ) {
     HOME("home", "Home", Icons.Default.Home, "Home Screen"),
+    NOTIFICATIONS("home", "Events", Icons.Default.CalendarMonth, "Scheduled events"),
     CHAT("chat", "Chat", Icons.AutoMirrored.Filled.Send, "Chat Interface"),
     SETTINGS("settings", "Settings", Icons.Default.Settings, "Settings Menu"),
 }
@@ -90,6 +93,7 @@ fun AppNavHost(
                 when (destination) {
                     Destination.HOME -> HomeScreen(padding)
                     Destination.CHAT -> HomeScreen(padding)
+                    Destination.NOTIFICATIONS -> HomeScreen(padding)
                     Destination.SETTINGS -> SettingsScreen(Modifier.padding(padding))
                 }
             }
@@ -135,3 +139,5 @@ fun HomeScreen(padding: PaddingValues) {
 fun MainActivityPreview() {
     App()
 }
+
+
