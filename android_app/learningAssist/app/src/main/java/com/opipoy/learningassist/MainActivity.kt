@@ -13,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -30,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -37,6 +37,8 @@ import androidx.navigation.compose.rememberNavController
 import com.opipoy.learningassist.ui.comps.LessonData
 import com.opipoy.learningassist.ui.comps.LessonsContainer
 import com.opipoy.learningassist.ui.comps.NavBar
+import com.opipoy.learningassist.ui.screens.ChatInterface
+import com.opipoy.learningassist.ui.screens.Events
 import com.opipoy.learningassist.ui.theme.DarkColorScheme
 import com.opipoy.learningassist.ui.theme.LearningAssistTheme
 import java.time.LocalDateTime
@@ -91,9 +93,9 @@ fun AppNavHost(
         Destination.entries.forEach { destination ->
             composable(destination.route) {
                 when (destination) {
-                    Destination.HOME -> HomeScreen(padding)
-                    Destination.CHAT -> HomeScreen(padding)
-                    Destination.NOTIFICATIONS -> HomeScreen(padding)
+                    Destination.HOME -> Events(padding)
+                    Destination.CHAT -> ChatInterface(padding)
+                    Destination.NOTIFICATIONS -> Events(padding)
                     Destination.SETTINGS -> SettingsScreen(Modifier.padding(padding))
                 }
             }
@@ -104,6 +106,7 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent { // This defines the root of your Compose UI
             App()
         }
@@ -111,29 +114,6 @@ class MainActivity : ComponentActivity() {
 }
 
 
-@Composable
-fun HomeScreen(padding: PaddingValues) {
-    val ls = listOf(
-        LessonData("Introduction to Compose", 20, LocalDateTime.now()),
-        LessonData("State Management", 30, LocalDateTime.now()),
-        LessonData("Layouts and Modifiers", 20, LocalDateTime.now()),
-        LessonData("Introduction to Compose", 20, LocalDateTime.now()),
-        LessonData("State Management", 30, LocalDateTime.now()),
-        LessonData("Layouts and Modifiers", 20, LocalDateTime.now()),
-        LessonData("Introduction to Compose", 20, LocalDateTime.now()),
-        LessonData("State Management", 30, LocalDateTime.now()),
-        LessonData("Layouts and Modifiers", 20, LocalDateTime.now()),
-        LessonData("Navigation in Android", 45, LocalDateTime.now())
-    )
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(padding)) {
-        Box(modifier = Modifier
-            .padding(start=20.dp, end = 20.dp)
-        )   {
-            LessonsContainer(ls, Modifier.padding(10.dp))
-
-    }
-    }
-}
 @Preview(showBackground = true, widthDp = 375, heightDp = 812)
 @Composable
 fun MainActivityPreview() {

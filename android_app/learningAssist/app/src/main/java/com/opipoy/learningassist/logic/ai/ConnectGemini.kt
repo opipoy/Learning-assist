@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import java.util.concurrent.TimeUnit
 
 // # plan: there are three AI models:
 // - chat model -> a model which the user can chat with, its talkative and helpfull
@@ -96,7 +97,11 @@ abstract class GeminiModel(
         apiKey = SettingsManager(context).getString("api key", "")
     }
 
-    private val httpClient = OkHttpClient()
+    private val httpClient = OkHttpClient.Builder()
+        .connectTimeout(90, TimeUnit.SECONDS)
+        .readTimeout(90, TimeUnit.SECONDS)
+        .writeTimeout(90, TimeUnit.SECONDS)
+        .build()
     fun getInstructions(): String {
         return context.assets.open(sysInstructionPath).bufferedReader().use { it.readText() }
     }

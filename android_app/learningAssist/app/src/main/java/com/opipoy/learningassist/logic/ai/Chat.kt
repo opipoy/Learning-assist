@@ -2,6 +2,9 @@ package com.opipoy.learningassist.logic.ai
 
 import android.content.Context
 import android.util.Log
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import com.opipoy.learningassist.App
 
 class GeminiContents(
     var contents: ArrayList<GeminiParts>

@@ -1,5 +1,9 @@
 package com.opipoy.learningassist
 
+import com.opipoy.learningassist.logic.ai.ChatGemini
+import com.opipoy.learningassist.logic.ai.GeminiModel
+import com.opipoy.learningassist.logic.ai.makeMessage
+import kotlinx.coroutines.runBlocking
 import org.junit.Test
 
 import org.junit.Assert.*
@@ -9,9 +13,8 @@ import org.junit.Assert.*
  *
  * See [testing documentation](http://d.android.com/tools/testing).
  */
-class ExampleUnitTest {
+class test {
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun main() {
     }
 }
