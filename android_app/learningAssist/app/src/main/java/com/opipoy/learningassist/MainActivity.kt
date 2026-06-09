@@ -39,6 +39,7 @@ import com.opipoy.learningassist.ui.comps.LessonsContainer
 import com.opipoy.learningassist.ui.comps.NavBar
 import com.opipoy.learningassist.ui.screens.ChatInterface
 import com.opipoy.learningassist.ui.screens.Events
+import com.opipoy.learningassist.ui.screens.HomeScreen
 import com.opipoy.learningassist.ui.theme.DarkColorScheme
 import com.opipoy.learningassist.ui.theme.LearningAssistTheme
 import java.time.LocalDateTime
@@ -50,7 +51,7 @@ enum class Destination (
     val contentDescription: String
 ) {
     HOME("home", "Home", Icons.Default.Home, "Home Screen"),
-    NOTIFICATIONS("home", "Events", Icons.Default.CalendarMonth, "Scheduled events"),
+    NOTIFICATIONS("events", "Events", Icons.Default.CalendarMonth, "Scheduled events"),
     CHAT("chat", "Chat", Icons.AutoMirrored.Filled.Send, "Chat Interface"),
     SETTINGS("settings", "Settings", Icons.Default.Settings, "Settings Menu"),
 }
@@ -93,7 +94,7 @@ fun AppNavHost(
         Destination.entries.forEach { destination ->
             composable(destination.route) {
                 when (destination) {
-                    Destination.HOME -> Events(padding)
+                    Destination.HOME -> HomeScreen(padding)
                     Destination.CHAT -> ChatInterface(padding)
                     Destination.NOTIFICATIONS -> Events(padding)
                     Destination.SETTINGS -> SettingsScreen(Modifier.padding(padding))

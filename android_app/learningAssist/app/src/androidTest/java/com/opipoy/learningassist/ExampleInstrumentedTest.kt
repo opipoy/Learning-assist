@@ -2,14 +2,10 @@ package com.opipoy.learningassist
 
 import android.content.Context
 import android.util.Log
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.util.fastJoinToString
-import androidx.lifecycle.AndroidViewModel
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.opipoy.learningassist.logic.ai.GeminiModel
-import com.opipoy.learningassist.logic.ai.ChatGemini
+import com.opipoy.learningassist.logic.ai.ChatConnectGemini
 import kotlinx.coroutines.runBlocking
 
 import org.junit.Test
@@ -36,7 +32,7 @@ class test {
     @Test
     fun main() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val b = ChatGemini(context)
+        val b = ChatConnectGemini(context)
 
         runBlocking {
             b.getApiKey()

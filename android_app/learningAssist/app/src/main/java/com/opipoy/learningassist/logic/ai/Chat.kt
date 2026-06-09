@@ -1,10 +1,9 @@
 package com.opipoy.learningassist.logic.ai
 
 import android.content.Context
-import android.util.Log
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
-import com.opipoy.learningassist.App
+import java.io.File
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 class GeminiContents(
     var contents: ArrayList<GeminiParts>
@@ -20,14 +19,21 @@ class GeminiContents(
         contents.add(content)
     }
 }
-class ChatGemini(context: Context) : GeminiModel(
+class ChatConnectGemini(var context: Context) : ConnectGemini(
     context,
     sysInstructionPath = "sysinstructions/chat_instructions.txt",
-    modelVersion = "gemini-3.1-flash-lite"
+    modelVersion = "gemini-3.5-flash"
 ) {
+    override fun getInstructions(): String {
+        var instructions = super.getInstructions()
+        val planFile = File(context.filesDir,"Plan.json").takeIf { it.exists() }?.readText() ?: ""
+        val infoFile = File(context.filesDir, "Info.json").takeIf { it.exists() }?.readText() ?: ""
+        val formatted = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
+        return "$instructions\n[Plan File Content]\n$planFile\n[Info File]\n$infoFile\n[Date + Time]$formatted"
+    }
     var contents: GeminiContents = GeminiContents(arrayListOf())
     override fun sendMessage(message: String): String {
-        contents.addContent(GeminiParts("user", listOf(GeminiPart("text", message))))
+        contents.addContent(GeminiParts("user", listOf(GeminiTextPart("text", message))))
         val response = super.sendMessage(message)
         contents.addContent(processMessage(response))
         return response
@@ -37,7 +43,7 @@ class ChatGemini(context: Context) : GeminiModel(
         return GeminiBody(
             contents = contents.contents
             ,
-            systemInstruction = GeminiParts(role=null, parts = listOf(GeminiPart("text", getInstructions())))
+            systemInstruction = GeminiParts(role=null, parts = listOf(GeminiTextPart("text", getInstructions())))
         )
     }
 }
